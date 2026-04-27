@@ -1,0 +1,224 @@
+﻿<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maktabah Al Mansurah</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <header class="header" id="header">
+    <nav class="nav">
+      <a href="#home" class="nav__logo">
+        <img src="logo.png" alt="Maktabah Al Mansurah" class="nav__logo-img" onerror="this.style.display='none'" />
+        <span class="nav__logo-text">
+          Maktabah Al Mansurah
+          <em>Islamischer Shop</em>
+        </span>
+      </a>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#categories">Kategorien</a></li>
+        <li><a href="#featured">Produkte</a></li>
+        <li><a href="#about">Ueber uns</a></li>
+        <li><a href="#contact">Kontakt</a></li>
+      </ul>
+      <div class="nav__actions">
+        <button class="nav__icon" onclick="toggleSearch()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </button>
+        <button class="nav__icon cart-btn" onclick="toggleCart()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-badge" id="cartBadge" style="display:none">0</span>
+        </button>
+        <button class="nav__hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+    <div class="search-bar" id="searchBar">
+      <input type="text" id="searchInput" placeholder="Suche nach Buechern, Misk, Abayas..." onkeydown="if(event.key==='Enter')performSearch()" />
+      <button onclick="performSearch()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></button>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero__bg"></div>
+    <div class="hero__particles" id="particles"></div>
+    <div class="hero__logo-bg">
+      <img src="logo.png" alt="" onerror="this.parentElement.style.display='none'" />
+    </div>
+    <div class="hero__content">
+      <p class="hero__eyebrow">&#1576;&#1616;&#1587;&#1618;&#1605;&#1616; &#1575;&#1604;&#1604;&#1617;&#1614;&#1607;&#1616; &#1575;&#1604;&#1585;&#1617;&#1614;&#1581;&#1618;&#1605;&#1614;&#1606;&#1616; &#1575;&#1604;&#1585;&#1617;&#1614;&#1581;&#1616;&#1610;&#1618;&#1605;&#1616;</p>
+      <h1 class="hero__title">Maktabah<br /><em>Al Mansurah</em></h1>
+      <p class="hero__subtitle">Islamische Buecher, Misk, Miswak, Abayas und mehr — kuratiert fuer die muslimische Gemeinschaft.</p>
+      <div class="hero__actions">
+        <a href="#categories" class="btn btn--primary">Jetzt entdecken</a>
+        <a href="#featured" class="btn btn--ghost">Neuheiten</a>
+      </div>
+    </div>
+    <a href="#categories" class="hero__scroll"><span>Scroll</span><div class="hero__scroll-line"></div></a>
+  </section>
+
+  <section class="categories" id="categories">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-eyebrow">Unsere Auswahl</p>
+        <h2 class="section-title">Kategorien</h2>
+      </div>
+      <div class="categories__grid">
+        <a href="#featured" class="category-card reveal" onclick="filterProducts('books')" style="transition-delay:0.05s">
+          <div class="category-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+          <h3>Islamische Buecher</h3><p>Quran, Hadith, Fiqh</p><span class="category-card__arrow">&#8594;</span>
+        </a>
+        <a href="#featured" class="category-card reveal" onclick="filterProducts('misk')" style="transition-delay:0.1s">
+          <div class="category-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <h3>Misk &amp; Parfum</h3><p>Reines Moschus &amp; Oud</p><span class="category-card__arrow">&#8594;</span>
+        </a>
+        <a href="#featured" class="category-card reveal" onclick="filterProducts('miswak')" style="transition-delay:0.15s">
+          <div class="category-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+          <h3>Miswak</h3><p>Sunnah-Zahnpflege</p><span class="category-card__arrow">&#8594;</span>
+        </a>
+        <a href="#featured" class="category-card reveal" onclick="filterProducts('abayas')" style="transition-delay:0.2s">
+          <div class="category-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.57a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.57a2 2 0 0 0-1.34-2.23z"/></svg></div>
+          <h3>Abayas &amp; Kleidung</h3><p>Modest Fashion</p><span class="category-card__arrow">&#8594;</span>
+        </a>
+        <a href="#featured" class="category-card reveal" onclick="filterProducts('prayer')" style="transition-delay:0.25s">
+          <div class="category-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+          <h3>Gebet &amp; Zubehoer</h3><p>Matten, Tasbihs, Kompasse</p><span class="category-card__arrow">&#8594;</span>
+        </a>
+        <a href="#featured" class="category-card reveal" onclick="filterProducts('gifts')" style="transition-delay:0.3s">
+          <div class="category-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></div>
+          <h3>Geschenke</h3><p>Islamische Geschenksets</p><span class="category-card__arrow">&#8594;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="featured" id="featured">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-eyebrow">Handverlesen</p>
+        <h2 class="section-title">Ausgewaehlte Produkte</h2>
+      </div>
+      <div class="filter-tabs reveal" id="filterTabs">
+        <button class="filter-tab active" onclick="filterProducts('all')">Alle</button>
+        <button class="filter-tab" onclick="filterProducts('books')">Buecher</button>
+        <button class="filter-tab" onclick="filterProducts('misk')">Misk</button>
+        <button class="filter-tab" onclick="filterProducts('miswak')">Miswak</button>
+        <button class="filter-tab" onclick="filterProducts('abayas')">Abayas</button>
+        <button class="filter-tab" onclick="filterProducts('prayer')">Gebet</button>
+        <button class="filter-tab" onclick="filterProducts('gifts')">Geschenke</button>
+      </div>
+      <div class="products__grid" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <section class="banner">
+    <div class="banner__inner container">
+      <div class="banner__text reveal-left">
+        <p class="section-eyebrow">Kostenloser Versand</p>
+        <h2>Ab 50 Euro versandkostenfrei<br /><em>in ganz Deutschland</em></h2>
+        <a href="#featured" class="btn btn--primary">Jetzt shoppen</a>
+      </div>
+      <div class="banner__deco reveal-right">
+        <div class="banner__circle"></div>
+        <div class="banner__circle banner__circle--2"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container about__grid">
+      <div class="about__visual reveal-left">
+        <div class="about__logo-frame">
+          <img src="logo.png" alt="Maktabah Al Mansurah" onerror="this.style.opacity='0'" />
+        </div>
+      </div>
+      <div class="about__content reveal-right">
+        <p class="section-eyebrow">Ueber uns</p>
+        <h2 class="section-title">Unsere Geschichte</h2>
+        <p>Maktabah Al Mansurah — <em>Die siegreiche Bibliothek</em> — wurde gegruendet mit dem Ziel, der muslimischen Gemeinschaft hochwertige islamische Produkte zugaenglich zu machen.</p>
+        <p>Von authentischen arabischen Buechern ueber reines Misk aus dem Nahen Osten bis hin zu eleganten Abayas — jedes Produkt wird sorgfaeltig ausgewaehlt, um Qualitaet und islamische Authentizitaet zu gewaehrleisten.</p>
+        <div class="about__stats">
+          <div class="about__stat"><span class="about__stat-num" data-target="500">0</span><span>Produkte</span></div>
+          <div class="about__stat"><span class="about__stat-num" data-target="2000">0</span><span>Kunden</span></div>
+          <div class="about__stat"><span class="about__stat-num" data-target="100">0</span><span>% Halal</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="newsletter">
+    <div class="container newsletter__inner">
+      <div class="reveal">
+        <p class="section-eyebrow">Bleib informiert</p>
+        <h2>Newsletter abonnieren</h2>
+        <p>Erhalte als Erster Informationen ueber neue Produkte.</p>
+      </div>
+      <form class="newsletter__form reveal" onsubmit="subscribeNewsletter(event)" style="transition-delay:0.15s">
+        <input type="email" placeholder="Deine E-Mail-Adresse" required />
+        <button type="submit" class="btn btn--primary">Abonnieren</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="container contact__grid">
+      <div class="contact__info-col reveal-left">
+        <p class="section-eyebrow">Kontakt</p>
+        <h2 class="section-title">Schreib uns</h2>
+        <p>Hast du Fragen? Wir antworten schnell.</p>
+        <div class="contact__details">
+          <div class="contact__detail">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span>maktaba.al-mansurah@outlook.com</span>
+          </div>
+        </div>
+      </div>
+      <form class="contact__form reveal-right" onsubmit="sendMessage(event)">
+        <div class="form-row">
+          <input type="text" placeholder="Dein Name" required />
+          <input type="email" placeholder="Deine E-Mail" required />
+        </div>
+        <input type="text" placeholder="Betreff" />
+        <textarea rows="5" placeholder="Deine Nachricht..." required></textarea>
+        <button type="submit" class="btn btn--primary">Nachricht senden</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <div class="footer__logo-wrap">
+            <img src="logo.png" alt="Logo" class="footer__logo" onerror="this.style.display='none'" />
+            <p class="footer__brand-name">Maktabah Al Mansurah</p>
+          </div>
+          <p>Dein islamischer Online-Shop.</p>
+        </div>
+        <div class="footer__col"><h4>Shop</h4><ul><li><a href="#">Islamische Buecher</a></li><li><a href="#">Misk und Parfum</a></li><li><a href="#">Miswak</a></li><li><a href="#">Abayas</a></li><li><a href="#">Gebetszubehoer</a></li></ul></div>
+        <div class="footer__col"><h4>Service</h4><ul><li><a href="#">Versandinformationen</a></li><li><a href="#">Rueckgabe</a></li><li><a href="#">Kontakt</a></li><li><a href="#">FAQ</a></li></ul></div>
+        <div class="footer__col"><h4>Rechtliches</h4><ul><li><a href="#">Impressum</a></li><li><a href="#">Datenschutz</a></li><li><a href="#">AGB</a></li><li><a href="#">Widerrufsrecht</a></li></ul></div>
+      </div>
+      <div class="footer__bottom">
+        <p>2026 Maktabah Al Mansurah. Alle Rechte vorbehalten.</p>
+        <p>Fuer die Ummah</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-sidebar__header"><h3>Warenkorb</h3><button onclick="toggleCart()" class="cart-close">&#10005;</button></div>
+    <div class="cart-sidebar__items" id="cartItems"><p class="cart-empty">Dein Warenkorb ist leer.</p></div>
+    <div class="cart-sidebar__footer" id="cartFooter" style="display:none">
+      <div class="cart-total"><span>Gesamt:</span><span id="cartTotal">0,00 EUR</span></div>
+      <button class="btn btn--primary" style="width:100%;margin-top:1rem">Zur Kasse</button>
+    </div>
+  </aside>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
